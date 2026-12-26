@@ -4,7 +4,7 @@ import { createClient } from './supabase/server'
 import { SubscriptionWithPriceWithProductWithAmount } from './types'
 
 export async function getAuth() {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { data: auth, error: authError } = await supabase.auth.getUser()
 	if (authError || !auth.user) redirect('/')

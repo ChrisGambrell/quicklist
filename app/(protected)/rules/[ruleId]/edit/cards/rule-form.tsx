@@ -8,10 +8,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Rule } from '@/utils/types'
-import { useFormState } from 'react-dom'
+import { useActionState } from 'react'
 
 export default function RuleForm({ canEdit, rule }: { canEdit: boolean; rule: Rule }) {
-	const [state, action] = useFormState(updateRule.bind(null, { ruleId: rule.id }), null)
+	const [state, action] = useActionState(updateRule.bind(null, { ruleId: rule.id }), null)
 
 	return (
 		<form action={action}>

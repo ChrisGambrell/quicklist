@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function UsersPage() {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { data: users } = await supabase
 		.from('users')

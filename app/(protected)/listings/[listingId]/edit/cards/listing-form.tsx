@@ -31,7 +31,7 @@ export default function ListingForm({ canEdit, listing }: { canEdit: boolean; li
 
 	return (
 		<Form {...form}>
-			<form action={useUpdateListing}>
+			<form action={useUpdateListing as (formData: FormData) => Promise<any>}>
 				<Card>
 					<CardHeader>
 						<CardTitle>Listing Details</CardTitle>

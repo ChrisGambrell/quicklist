@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { ReactNode } from 'react'
 
 export default async function NoAuthLayout({ children }: { children: ReactNode }) {
-	const supabase = createClient()
+	const supabase = await createClient()
 	const {
 		data: { user },
 	} = await supabase.auth.getUser()

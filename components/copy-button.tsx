@@ -2,11 +2,11 @@
 
 import { cn } from '@/lib/utils'
 import { CopyIcon } from 'lucide-react'
-import { cloneElement } from 'react'
+import { cloneElement, type ReactElement } from 'react'
 import { Button } from './ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip'
 
-export default function CopyButton({ children, value }: { children: JSX.Element; value: string }) {
+export default function CopyButton({ children, value }: { children: ReactElement<{ className?: string }>; value: string }) {
 	return (
 		<div className='relative'>
 			{cloneElement(children, { className: cn(children.props.className, 'pr-16') })}

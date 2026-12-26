@@ -8,7 +8,7 @@ import Image from 'next/image'
 
 export default function AvatarForm({ user }: { user: User }) {
 	return (
-		<form action={updateAvatar}>
+		<form action={updateAvatar as (formData: FormData) => Promise<any>}>
 			<Card>
 				<CardHeader>
 					<CardTitle>Your Avatar</CardTitle>

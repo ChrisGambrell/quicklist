@@ -6,7 +6,7 @@ import { User } from '@/utils/types'
 
 export default function NameForm({ user }: { user: User }) {
 	return (
-		<form action={updateName}>
+		<form action={updateName as (formData: FormData) => Promise<any>}>
 			<Card>
 				<CardHeader>
 					<CardTitle>Your Name</CardTitle>

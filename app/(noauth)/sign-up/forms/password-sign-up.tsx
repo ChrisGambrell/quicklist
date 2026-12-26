@@ -5,10 +5,10 @@ import ActionButton from '@/components/action-button'
 import { FormError } from '@/components/form-error'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useFormState } from 'react-dom'
+import { useActionState } from 'react'
 
 export default function PasswordSignUp() {
-	const [state, action] = useFormState(signUp, null)
+	const [state, action] = useActionState(signUp, null)
 
 	return (
 		<form action={action} className='grid gap-4'>

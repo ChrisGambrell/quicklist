@@ -15,7 +15,7 @@ export async function signInWithPassword(_prevState: any, formData: FormData) {
 	const { data, errors } = parseFormData(formData, signInWithPasswordSchema)
 	if (errors) return { errors }
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.auth.signInWithPassword(data)
 	if (error) redirect(getErrorRedirect('/sign-in', error.message))
@@ -24,7 +24,7 @@ export async function signInWithPassword(_prevState: any, formData: FormData) {
 }
 
 export async function signInWithOAuth(provider: Provider) {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { data, error } = await supabase.auth.signInWithOAuth({
 		provider,
@@ -39,7 +39,7 @@ export async function signUp(_prevState: any, formData: FormData) {
 	const { data, errors } = parseFormData(formData, signUpSchema)
 	if (errors) return { errors }
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.auth.signUp({
 		email: data.email,
@@ -55,7 +55,7 @@ export async function sendPasswordReset(_prevState: any, formData: FormData) {
 	const { data, errors } = parseFormData(formData, passwordResetSchema)
 	if (errors) return { errors }
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.auth.resetPasswordForEmail(data.email, { redirectTo: getURL('/auth/reset') })
 	if (error) redirect(getErrorRedirect('/forgot', error.message))

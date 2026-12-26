@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 	description: 'Edit a rule',
 }
 
-export default async function EditRulePage({ params: { ruleId } }: { params: { ruleId: Rule['id'] } }) {
+export default async function EditRulePage({ params }: { params: Promise<{ ruleId: Rule['id'] }> }) {
+	const { ruleId } = await params
 	const { user, supabase } = await getAuth()
 	const { data: rule } = await supabase.from('rules').select().eq('id', ruleId).maybeSingle()
 

@@ -25,7 +25,7 @@ export async function updateListing({ listingId }: { listingId: Listing['id'] },
 	const { data, errors } = parseFormData(formData, updateListingSchema)
 	if (errors) return { errors }
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.from('listings').update(data).eq('id', listingId)
 	if (error) redirect(getErrorRedirect(`/listings/${listingId}/edit`, error.message))
@@ -35,7 +35,7 @@ export async function updateListing({ listingId }: { listingId: Listing['id'] },
 }
 
 export async function deleteListing({ listingId }: { listingId: Listing['id'] }) {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.from('listings').delete().eq('id', listingId)
 	if (error) redirect(getErrorRedirect(`/listings/${listingId}/edit`, error.message))
@@ -45,7 +45,7 @@ export async function deleteListing({ listingId }: { listingId: Listing['id'] })
 }
 
 export async function generateListingData({ listingId }: { listingId: Listing['id'] }) {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { data: listing, error } = await supabase.from('listings').select('*, images:listing_images(*)').eq('id', listingId).maybeSingle()
 	if (error || !listing) redirect(getErrorRedirect(`/listings/${listingId}/edit`, error?.message || 'No listing found'))
@@ -133,7 +133,7 @@ export async function generateListingData({ listingId }: { listingId: Listing['i
 }
 
 export async function deleteImage({ listingId, path }: { listingId: Listing['id']; path: ListingImage['image_path'] }) {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.storage.from('listing_images').remove([path])
 	if (error) redirect(getErrorRedirect(`/listings/${listingId}/edit`, error.message))

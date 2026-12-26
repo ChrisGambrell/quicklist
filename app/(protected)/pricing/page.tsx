@@ -4,7 +4,7 @@ import { createClient } from '@/utils/supabase/server'
 import { ProductWithPrices } from '@/utils/types'
 
 export default async function Component() {
-	const supabase = createClient()
+	const supabase = await createClient()
 	const { data: products } = await supabase
 		.from('products')
 		.select('*, prices(*)')

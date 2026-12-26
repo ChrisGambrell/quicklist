@@ -5,10 +5,10 @@ import ActionButton from '@/components/action-button'
 import { FormError } from '@/components/form-error'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { useFormState } from 'react-dom'
+import { useActionState } from 'react'
 
 export default function PasswordForm() {
-	const [state, action] = useFormState(updatePassword, null)
+	const [state, action] = useActionState(updatePassword, null)
 
 	return (
 		<form action={action}>

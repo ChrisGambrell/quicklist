@@ -7,8 +7,9 @@ import UserRules from './cards/user-rules'
 
 // TODO: Finish this page with user info like name, email, avatar, oauth privider, etc
 
-export default async function UserPage({ params: { userId } }: { params: { userId: string } }) {
-	const supabase = createClient()
+export default async function UserPage({ params }: { params: Promise<{ userId: string }> }) {
+	const { userId } = await params
+	const supabase = await createClient()
 
 	const { data: user, error } = await supabase
 		.from('users')

@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 
 export const maxDuration = 300
 
-export default async function EditListingPage({ params: { listingId } }: { params: { listingId: Listing['id'] } }) {
+export default async function EditListingPage({ params }: { params: Promise<{ listingId: Listing['id'] }> }) {
+	const { listingId } = await params
 	const { user, supabase } = await getAuth()
 
 	const { data: listing } = await supabase

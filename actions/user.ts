@@ -51,7 +51,7 @@ export async function updatePassword(_prevState: any, formData: FormData) {
 
 	if (!!data.password && data.password !== data.confirm_password) return { errors: { confirm_password: ['Passwords do not match'] } }
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.auth.updateUser({ password: data.password })
 	if (error) redirect(getErrorRedirect('/settings/password', error.message))

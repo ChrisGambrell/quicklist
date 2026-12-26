@@ -10,7 +10,7 @@ export async function GET(request: Request) {
 
 	if (!code) return NextResponse.redirect(getErrorRedirect(`${origin}/sign-in`, 'No code provided'))
 
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.auth.exchangeCodeForSession(code)
 	if (error) return NextResponse.redirect(getErrorRedirect(`${origin}/sign-in`, error.message))

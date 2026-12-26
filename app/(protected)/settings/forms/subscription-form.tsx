@@ -5,7 +5,7 @@ import ManageSubscriptionButton from './manage-subscription-button'
 
 export default function SubscriptionForm({ subscription }: { subscription: SubscriptionWithPriceWithProductWithAmount }) {
 	return (
-		<form action={updateName}>
+		<form action={updateName as (formData: FormData) => Promise<any>}>
 			<Card>
 				<CardHeader>
 					<CardTitle>Your Subscription</CardTitle>

@@ -34,7 +34,7 @@ export async function updateRule({ ruleId }: { ruleId: Rule['id'] }, _prevState:
 }
 
 export async function deleteRule({ ruleId }: { ruleId: Rule['id'] }) {
-	const supabase = createClient()
+	const supabase = await createClient()
 
 	const { error } = await supabase.from('rules').delete().eq('id', ruleId)
 	if (error) redirect(getErrorRedirect(`/rules/${ruleId}/edit`, error.message))
